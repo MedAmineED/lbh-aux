@@ -1,11 +1,11 @@
 # lbh-aux robot
 
-Reads the Diabolocom agent reports (pauses and connected time) for each lbh-aux activity and sends them to the lbh-aux web app (`https://lbh-aux.livebyhope.fr`). One run = one extraction; Windows Task Scheduler decides how often it runs.
+Reads the Diabolocom agent reports (pauses and connected time) for each lbh-aux activity and sends them to the lbh-aux web app (`https://aux.nrjcallcenter.com`). One run = one extraction; Windows Task Scheduler decides how often it runs.
 
 The robot only extracts and sends. Everything else happens in the web app: storing the data, alerts, live updates of the screens and **all emails** (SMTP and email settings live on the web server, not here).
 
 ```
-Windows server (this robot)                         Web server (lbh-aux.livebyhope.fr)
+Windows server (this robot)                         Web server (aux.nrjcallcenter.com)
   Task Scheduler ─► robot ─► Diabolocom reports
                      └──── POST /api/ingest ──────►  API ─► database, alerts, emails, live screens
 ```
@@ -34,7 +34,7 @@ Fill in `.env`:
 
 | Variable | Value |
 |---|---|
-| `API_BASE_URL` | `https://lbh-aux.livebyhope.fr/api` |
+| `API_BASE_URL` | `https://aux.nrjcallcenter.com/api` |
 | `ROBOT_API_KEY` | the same value as on the web server |
 | `DIABOLOCOM_USERNAME` / `DIABOLOCOM_PASSWORD` | the robot's Diabolocom account |
 | `HEADLESS` | `true` (no window) |
