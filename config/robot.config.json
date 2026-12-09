@@ -1,0 +1,77 @@
+{
+  "$comment": "Diabolocom Engage (Angular + PrimeNG) — selectors verified on 2026-12-08 against v4.9.8.0. Edit this file if the UI changes (no rebuild needed). Texts are matched case/accent-insensitively.",
+  "baseUrl": "https://fr10.engage.diabolocom.com",
+  "timeouts": { "navigation": 60000, "element": 20000, "tableSettle": 1200 },
+  "retries": { "perActivity": 2, "api": 3 },
+
+  "login": {
+    "url": "https://fr10.engage.diabolocom.com/app/login",
+    "usernameSelector": "#login",
+    "passwordSelector": "#password",
+    "submitSelector": "button[type='submit']",
+    "languageSelector": "form select",
+    "language": "en",
+    "sessionCheckApiPath": "/api/account/groups/list",
+    "signInWaitSeconds": 60,
+    "manualLoginTimeoutMinutes": 10
+  },
+
+  "reports": {
+    "breaks": {
+      "url": "https://fr10.engage.diabolocom.com/app/statistics-reports/reports/agent-breaks/view",
+      "apiPath": "/api/statistic-cold/report/agent-breaks/",
+      "layout": "long",
+      "agentColumn": ["Name", "Nom", "Agent"],
+      "breakNameColumn": ["Break status", "Statut de pause", "Pause"],
+      "durationColumn": ["Cumulated time", "Temps cumulé", "Durée cumulée"],
+      "ignoreColumns": ["Break status id", "Nb. breaks", "Nb. pauses"]
+    },
+    "occupation": {
+      "url": "https://fr10.engage.diabolocom.com/app/statistics-reports/reports/agent-occupation/view",
+      "apiPath": "/api/statistic-cold/report/agent-occupation/",
+      "agentColumn": ["Agent"],
+      "connectedColumn": ["Connected time", "Temps connecté", "Temps de connexion"],
+      "loginColumn": []
+    }
+  },
+
+  "filters": {
+    "dateRange": {
+      "openSelector": "p-calendar[data-test-id='data-range-input'] input",
+      "presetSelector": ".dbl-range-menu__item-btn",
+      "todayTexts": ["Today", "Aujourd'hui"],
+      "applySelector": ".dbl-range-footer__btn--apply"
+    },
+    "groups": {
+      "openSelector": "dbl-input-multiselect p-multiselect .p-multiselect",
+      "itemSelector": "li.p-multiselect-item",
+      "itemLabelAttribute": "aria-label",
+      "itemSelectedSelector": "[data-test-id='dbl-multiselect-option'][data-selected='true']",
+      "filterSelector": "[data-test-id='dbl-multiselect-filter']",
+      "closeSelector": ".p-multiselect-close"
+    }
+  },
+
+  "table": {
+    "selector": "p-table table.p-datatable-table",
+    "headerCellSelector": "thead th",
+    "rowSelector": "tbody tr",
+    "cellSelector": "td",
+    "loadingSelector": ".p-datatable-loading-overlay",
+    "rowsPerPage": {
+      "triggerSelector": ".p-paginator-rpp-options .p-dropdown-trigger",
+      "optionSelector": ".p-dropdown-panel .p-dropdown-item",
+      "optionTexts": ["All", "Tous", "Tout"]
+    },
+    "nextPageSelector": ".p-paginator-next:not(.p-disabled)",
+    "maxPages": 100,
+    "emptyTexts": ["No data", "Aucune donnée", "No records found", "Aucun résultat"]
+  },
+
+  "fallbackActivities": [
+    { "code": "ACT-10002", "name": "Conquest Telco", "groups": ["FR_NCC_Box_Conquest"] },
+    { "code": "ACT-10001", "name": "Conquest Energy", "groups": ["FR_NCC_Energy_Conquest"] },
+    { "code": "ACT-10003", "name": "Inbound Energy", "groups": ["FR_NCC_SAVEA", "FR_NCC_Tunis_Energy"] },
+    { "code": "ACT-10004", "name": "Switcher No Meeting", "groups": ["FR_NCC_Switcher_no_meeting"] }
+  ]
+}

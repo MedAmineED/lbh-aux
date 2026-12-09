@@ -1,0 +1,16 @@
+# Secrets: Diabolocom login and the robot's API key
+.env
+.env.*
+!.env.example
+
+# Signed-in Diabolocom browser session (cookies)
+.browser-profile/
+
+# Page dumps and logs: they contain agent data
+debug/
+logs/
+
+# Build output and dependencies
+dist/
+node_modules/
+*.tsbuildinfo
