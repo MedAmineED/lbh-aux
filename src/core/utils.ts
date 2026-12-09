@@ -17,7 +17,14 @@ export async function retry<T>(label: string, attempts: number, fn: (attempt: nu
   throw new Error(`${label} failed after ${attempts} attempt(s): ${errorMessage(last)}`);
 }
 
-export const errorMessage = (e: unknown) => (e instanceof Error ? e.message : String(e));
+/** Message of an error, with the low-level cause Node hides behind "fetch failed" (DNS, refused, TLS, timeout…). */
+export const errorMessage = (e: unknown): string => {
+  if (!(e instanceof Error)) return String(e);
+  const cause = (e as Error & { cause?: unknown }).cause as { code?: string; message?: string } | undefined;
+  if (!cause) return e.message;
+  const detail = [cause.code, cause.message].filter((v, i, all) => v && all.indexOf(v) === i).join(' ');
+  return detail ? `${e.message} (${detail})` : e.message;
+};
 
 export function toDateKey(date: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);

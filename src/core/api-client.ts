@@ -1,6 +1,6 @@
 import { IngestExtractionPayload, IngestFailurePayload, RobotActivityConfig } from '../contracts';
 import { RobotEnv } from './config';
-import { retry } from './utils';
+import { errorMessage, retry } from './utils';
 import { Logger } from './logger';
 
 /** HTTP client to the lbh-aux API (the robot runs on another server). */
@@ -26,7 +26,7 @@ export class ApiClient {
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 500)}`);
         return (text ? JSON.parse(text) : {}) as T;
       },
-      (e, attempt) => this.logger.warn(`API ${method} ${path} attempt ${attempt} failed: ${e instanceof Error ? e.message : e}`),
+      (e, attempt) => this.logger.warn(`API ${method} ${this.env.apiBaseUrl}${path} attempt ${attempt} failed: ${errorMessage(e)}`),
     );
   }
 

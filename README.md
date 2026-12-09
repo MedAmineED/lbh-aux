@@ -98,6 +98,7 @@ npm run build
 | `debug/` | page captures taken when an activity fails |
 | Web app → Extractions | each run received, with errors per activity |
 
+- **`fetch failed (…)`**: the request never reached the web app; the code in brackets says why. `ECONNREFUSED` on `localhost`: `API_BASE_URL` in `.env` is not the production address. `ENOTFOUND`: the server cannot resolve the name (DNS). `ETIMEDOUT` / `UND_ERR_CONNECT_TIMEOUT`: outgoing HTTPS is blocked (firewall or proxy). Certificate codes such as `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`: a proxy inspects HTTPS.
 - **403 when sending**: the server's IP is not on the web app's allow-list.
 - **401 when sending**: `ROBOT_API_KEY` differs from the web server's.
 - **Not signed in / CAPTCHA**: run `npm run login` again.
